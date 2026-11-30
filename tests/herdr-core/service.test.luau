@@ -101,4 +101,13 @@ f:line('{"method":"event","params":{...}}', { method = "event", params = {
 } })
 h.eq("a new error status sends no notification by default", #f.notices, 0)
 
+f = fixture(nil)
+f:line("snapshot", { seq = 1, terminals = { localRun } })
+h.eq("an unseen completion is published to the widget", f:last().view.tone, "done")
+f:line("labels", { method = "event", params = {
+  seq = 2, type = "labels", terminal = "t1", data = { labels = { ["herdr.seen"] = "1" } },
+} })
+h.eq("a shared seen event clears the published attention count", #f:last().view.attention, 0)
+h.eq("a shared seen event clears the published done tone", f:last().view.tone, "neutral")
+
 h.finish("herdr-core service")

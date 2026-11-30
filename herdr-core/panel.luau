@@ -51,7 +51,7 @@ local function selectTab(value)
   render()
 end
 local function rowStatus(row)
-  local status = row.status or tr("status.unreported")
+  local status = if row.unseenDone then "done" else row.status or tr("status.unreported")
   if row.state == "finished" then status = tr("status.finished")
   elseif row.recovering then status = tr("status.recovering")
   elseif status == "blocked" or status == "error" or status == "done" or status == "working" or status == "idle" then
@@ -133,7 +133,7 @@ end
 local function statusBadge(row)
   local color = if row.stale or row.recovering then "on_surface_variant"
     elseif row.status == "blocked" or row.status == "error" then "error"
-    elseif row.status == "done" then "tertiary" else "primary"
+    elseif row.unseenDone or row.status == "done" then "tertiary" else "primary"
   return ui.row({ align = "center", paddingH = 7, paddingV = 3, radius = 8, fill = color .. "/0.12" }, {
     ui.label({ text = rowStatus(row), fontSize = 12, color = color, maxLines = 1 }),
   })
