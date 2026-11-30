@@ -26,7 +26,7 @@ noctalia msg panel-toggle tuanbinhtran/herdr-core:panel
 
 ## Panel tabs
 
-- **Attention** lists blocked, errored, and unseen done runs. **Mark seen** hides a done run in Noctalia. It does not change Core.
+- **Attention** lists blocked, errored, and unseen done runs. When you view a run in Herdr App, the widget clears its done badge if Core reports that turn as seen. **Mark seen** clears the badge in Noctalia without changing Core.
 - **All** lists live terminals by machine. When a machine disconnects, its group shows **Stale** and its actions are off.
 - **History** lists finished terminals that Core keeps, with the exit code, signal, or reason. When Core keeps many, History shows only the most recent finished runs.
 - **New run** launches a saved `hc` template with a task and a working directory.

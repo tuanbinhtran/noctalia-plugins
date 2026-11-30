@@ -20,6 +20,25 @@ local function text(value)
   return nil
 end
 
+local function sharedSeenTurn(labels)
+  local value = if type(labels) == "table" then labels["herdr.seen"] else nil
+  if type(value) == "string" and string.match(value, "^%d+$") then
+    local turn = tonumber(value)
+    if turn and turn < math.huge then return turn end
+  end
+  return nil
+end
+
+local function unseenDone(rec)
+  local ep = rec.ep
+  if rec.seenTurn == nil then
+    return rec.status == "done" and ep.seen < ep.episode
+  end
+  local word = rec.status
+  return word ~= nil and word ~= "working" and not URGENT_STATUS[word]
+    and not ep.awaitingTurn and ep.turn > rec.seenTurn and rec.dismissedTurn ~= ep.turn
+end
+
 local function machineOf(address)
   local slash = string.find(address, "/", 1, true)
   if slash then
@@ -61,6 +80,7 @@ local function record(t)
     keep = t.keep == true,
     pid = num(t.pid),
     ep = nil,
+    seenTurn = sharedSeenTurn(t.labels),
   }
 end
 
@@ -78,8 +98,12 @@ local function adopt(rec, prev, turn)
         ep.episode += 1
       end
     end
+    if rec.seenTurn == prev.seenTurn then
+      rec.dismissedTurn = prev.dismissedTurn
+    end
   end
   ep.turn = turn
+  ep.awaitingTurn = false
   ep.statusMs = rec.statusAt
   rec.ep = ep
 end
@@ -159,6 +183,7 @@ local function status(self, rec, data, nowMs, notices)
     -- Core increments `turn` before it sends the status and turn events.
     -- Predict the increment so a reconnect between those events keeps Mark seen.
     rec.ep.turn += 1
+    rec.ep.awaitingTurn = true
   end
   if word == "done" then
     rec.ep.episode += 1
@@ -198,7 +223,21 @@ local function applyEvent(self, kind, address, data, nowMs, notices)
   if kind == "status" then
     status(self, rec, data, nowMs, notices)
   elseif kind == "turn" then
-    rec.ep.turn = num(data.turn) or rec.ep.turn
+    local turn = num(data.turn)
+    if turn ~= nil then
+      if rec.seenTurn ~= nil and (rec.ep.awaitingTurn or turn ~= rec.ep.turn) then
+        self.cache = nil
+      end
+      rec.ep.turn = turn
+      rec.ep.awaitingTurn = false
+    end
+  elseif kind == "labels" then
+    local seenTurn = sharedSeenTurn(data.labels)
+    if seenTurn ~= rec.seenTurn then
+      rec.seenTurn = seenTurn
+      rec.dismissedTurn = nil
+      self.cache = nil
+    end
   elseif kind == "title" then
     rec.title = text(data.title)
     self.cache = nil
@@ -347,8 +386,9 @@ end
 function Model:markSeen(key)
   for _, rec in self.terms do
     if rec.key == key then
-      if rec.status == "done" and rec.ep.seen < rec.ep.episode then
+      if unseenDone(rec) then
         rec.ep.seen = rec.ep.episode
+        if rec.seenTurn ~= nil then rec.dismissedTurn = rec.ep.turn end
         self.cache = nil
         return true
       end
@@ -447,7 +487,7 @@ function Model:view()
   for _, rec in self.terms do
     local stale = not self:reachable(rec)
     local lost = recovering(rec)
-    local unseen = rec.status == "done" and rec.ep.seen < rec.ep.episode
+    local unseen = unseenDone(rec)
     local row = {
       key = rec.key,
       address = rec.address,
