@@ -25,13 +25,19 @@ dependencies = ["cardwire"]
 [[plugin]]
 id = "tuanbinhtran/herdr-core"
 name = "Herdr Core"
-version = "0.1.0"
-updated_at = 1795085824
+version = "0.2.0"
+updated_at = 1796045445
 added_at = 1795085824
 author = "tuanbinhtran"
 license = "MIT"
 icon = "robot"
 description = "Bar widget and attached panel for Herdr Core: watch runs, open them in herdr-app or a terminal, and launch saved templates."
-plugin_api = 26
+plugin_api = 55
 tags = ["bar", "panel", "service", "terminal", "system"]
 dependencies = ["hc", "python3"]
+
+[[plugin.release]]
+plugin_api = 26
+version = "0.1.0"
+updated_at = 1795085824
+rev = "4663c7c1edfe458779fa6d9677b58f834da96e59"
