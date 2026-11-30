@@ -18,7 +18,7 @@ local function render()
   if tone ~= lastTone then
     lastTone = tone
     animationFrame = 1
-    pulseBright = false
+    pulseBright = true
     barWidget.setGlyph(glyphs[tone] or glyphs.neutral)
     barWidget.setGlyphColor(colors[tone] or colors.neutral)
   end

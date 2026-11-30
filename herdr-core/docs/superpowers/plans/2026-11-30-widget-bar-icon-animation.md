@@ -29,5 +29,6 @@
 - [x] Set the 250 ms update interval and keep animation phases in the widget entry.
 - [x] Cycle valid Tabler loader glyphs while working. Pulse attention color on update ticks; reset frame and pulse phase only when tone changes.
 - [x] Run `../scripts/test.sh herdr-core` and `noctalia plugins lint .` from the plugin directory.
-- [x] Reload Noctalia and visually confirm the live attention pulse and unchanged count. The working-only spinner remains unobserved because two current attention items take priority.
+- [x] Reload Noctalia and visually confirm the live attention pulse and unchanged count.
+- [ ] Visually inspect the working-only spinner; it remains unobserved because two current attention items take priority.
 - [x] Keep the preview widget on `bar.default.start` and implementation on the feature branch for review.

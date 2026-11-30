@@ -11,7 +11,7 @@ Keep the existing imperative `barWidget` API and status mapping. Set a 250 ms wi
 - While work is active (`tone == "working"`), cycle a small set of glyph frames to suggest a spinner.
 - When attention items exist (`#attention > 0`), gently alternate the glyph color to create a pulse. This includes urgent and unseen-done items, matching the existing attention count.
 - Preserve status priority: offline remains static; attention animation takes priority over working animation, as attention tones already do.
-- Reset frame/color state when the status changes or animation stops. Keep count, tooltip, click behavior, and static tone colors unchanged outside animation.
+- Reset the frame and pulse phase only when the tone changes. Keep count, tooltip, click behavior, and static tone colors unchanged outside animation.
 
 Noctalia documents periodic widget `update()` calls and imperative `setGlyph`/`setGlyphColor`, but no native bar-icon animation API. The result is discrete frame/color changes, not smooth motion. A custom animated image is rejected for this trial because it adds assets and complexity without improving the first visual test.
 
