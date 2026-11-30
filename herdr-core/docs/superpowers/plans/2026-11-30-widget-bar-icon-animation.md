@@ -12,7 +12,7 @@
 
 - Keep the existing bar count, tooltip, click behavior, and tone/status priority.
 - Update at 250 ms; offline and idle remain static.
-- Attention pulse includes urgent and unseen-done attention entries; it wins over working animation.
+- Urgent attention pulses every 250 ms and wins over working animation; unseen-done attention stays static.
 - Keep animation local to `bar.luau`; add no dependencies or assets.
 
 ---
@@ -24,10 +24,10 @@
 
 **Interfaces:**
 - Consumes: existing `status.view` fields `tone`, `attention`, `feed`; existing `render()` presentation.
-- Produces: `update()` advances the working glyph frame or attention color phase at 250 ms, while `render()` continues to update status, count, tooltip, and click behavior.
+- Produces: `update()` advances the working glyph frame every 500 ms or urgent attention color phase every 250 ms, while `render()` continues to update status, count, tooltip, and click behavior.
 
 - [x] Set the 250 ms update interval and keep animation phases in the widget entry.
-- [x] Cycle valid Tabler loader glyphs while working. Pulse attention color on update ticks; reset frame and pulse phase only when tone changes.
+- [x] Cycle valid Tabler loader glyphs every 500 ms while working. Pulse urgent attention color every 250 ms; reset frame and pulse phase only when tone changes.
 - [x] Run `../scripts/test.sh herdr-core` and `noctalia plugins lint .` from the plugin directory.
 - [x] Reload Noctalia and visually confirm the live attention pulse and unchanged count.
 - [ ] Visually inspect the working-only spinner; it remains unobserved because two current attention items take priority.
