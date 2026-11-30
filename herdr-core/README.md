@@ -4,7 +4,7 @@ A Noctalia bar widget and panel for [Herdr Core](https://github.com/herdrdev/her
 
 ## Requirements
 
-- Noctalia v5 with plugin API 26 or later.
+- Noctalia 5.6.0 or later (plugin API 55). The catalog still offers Herdr Core 0.1.0 on older Noctalia versions that support plugin API 26.
 - `hc` 0.1.21 or later.
 - Python 3 on `PATH`. The plugin uses it to supervise `hc events --json`.
 - Optional: `herdr-app`, to open runs in the Herdr desktop app.
