@@ -1,7 +1,7 @@
 id = "tuanbinhtran/herdr-core"
 name = "Herdr Core"
-version = "0.1.0"
-plugin_api = 26
+version = "0.2.0"
+plugin_api = 55
 author = "tuanbinhtran"
 license = "MIT"
 icon = "robot"
