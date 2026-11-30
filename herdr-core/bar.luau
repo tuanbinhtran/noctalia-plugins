@@ -6,16 +6,22 @@ local status = { view = { feed = "loading", attention = {}, tone = "neutral" } }
 
 local colors = { offline = "error", urgent = "error", done = "primary", working = "tertiary", neutral = "on_surface" }
 local glyphs = { offline = "wifi-off", urgent = "alert-triangle", done = "circle-check", working = "loader", neutral = "terminal" }
-local animationGlyphs = { "loader", "rotate-cw", "refresh-cw", "rotate-ccw" }
+local animationGlyphs = { "loader", "loader-2", "loader-3", "loader-quarter" }
 local animationFrame = 1
+local pulseBright = false
+local lastTone = nil
 noctalia.setUpdateInterval(250)
 local function render()
-  animationFrame = 1
   local view = status.view or {}
   local count = #(view.attention or {})
   local tone = view.tone or "neutral"
-  barWidget.setGlyph(glyphs[tone] or glyphs.neutral)
-  barWidget.setGlyphColor(colors[tone] or colors.neutral)
+  if tone ~= lastTone then
+    lastTone = tone
+    animationFrame = 1
+    pulseBright = false
+    barWidget.setGlyph(glyphs[tone] or glyphs.neutral)
+    barWidget.setGlyphColor(colors[tone] or colors.neutral)
+  end
   barWidget.setColor("on_surface")
   barWidget.setText(count > 0 and tostring(count) or "")
   local description = view.feed == "stale" and tr("bar.offline") or trp("bar.attention", count)
@@ -33,15 +39,11 @@ function update()
   local count = #(view.attention or {})
   if view.feed == "stale" or tone == "offline" then return end
   if count > 0 then
-    local pulseBright = math.floor(noctalia.nowMs() / 500) % 2 == 0
-    barWidget.setGlyph(glyphs[tone] or glyphs.neutral)
+    pulseBright = not pulseBright
     barWidget.setGlyphColor(pulseBright and (colors[tone] or colors.neutral) or "on_surface", "script")
   elseif tone == "working" then
     animationFrame = animationFrame % #animationGlyphs + 1
     barWidget.setGlyph(animationGlyphs[animationFrame])
-    barWidget.setGlyphColor(colors.working)
-  else
-    animationFrame = 1
   end
 end
 

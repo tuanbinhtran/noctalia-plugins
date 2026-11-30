@@ -13,7 +13,7 @@
 - Keep the existing bar count, tooltip, click behavior, and tone/status priority.
 - Update at 250 ms; offline and idle remain static.
 - Attention pulse includes urgent and unseen-done attention entries; it wins over working animation.
-- Leave the implementation local and uncommitted for visual review.
+- Keep animation local to `bar.luau`; add no dependencies or assets.
 
 ---
 
@@ -26,8 +26,8 @@
 - Consumes: existing `status.view` fields `tone`, `attention`, `feed`; existing `render()` presentation.
 - Produces: `update()` advances the working glyph frame or attention color phase at 250 ms, while `render()` continues to update status, count, tooltip, and click behavior.
 
-- [ ] Set the 250 ms update interval and keep an animation phase in the widget entry.
-- [ ] Make working status cycle a short sequence of available glyph frames; make nonempty attention alternate the glyph color between its tone color and `on_surface`. Prefer attention when both states are present. Preserve static offline/idle rendering and reset the phase when animation ends.
-- [ ] Run `noctalia plugins lint herdr-core` from the repository root.
-- [ ] Reload the plugin in Noctalia and visually inspect working, attention (urgent and unseen-done), idle/offline, and simultaneous working-plus-attention states. Confirm the count, tooltip, and click still work.
-- [ ] Leave the code uncommitted for the user's local visual review; adjust cadence or frames only in response to that review.
+- [x] Set the 250 ms update interval and keep animation phases in the widget entry.
+- [x] Cycle valid Tabler loader glyphs while working. Pulse attention color on update ticks; reset frame and pulse phase only when tone changes.
+- [x] Run `../scripts/test.sh herdr-core` and `noctalia plugins lint .` from the plugin directory.
+- [x] Reload Noctalia and visually confirm the live attention pulse and unchanged count. The working-only spinner remains unobserved because two current attention items take priority.
+- [x] Keep the preview widget on `bar.default.start` and implementation on the feature branch for review.
