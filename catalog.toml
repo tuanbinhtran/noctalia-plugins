@@ -41,3 +41,17 @@ plugin_api = 26
 version = "0.1.0"
 updated_at = 1795085824
 rev = "4663c7c1edfe458779fa6d9677b58f834da96e59"
+
+[[plugin]]
+id = "tuanbinhtran/airplay-receiver"
+name = "AirPlay Receiver"
+version = "0.1.0"
+updated_at = 1797272055
+added_at = 1797272055
+author = "tuanbinhtran"
+license = "MIT"
+icon = "cast"
+description = "Receive iPhone and iPad screen mirroring on demand with UxPlay."
+plugin_api = 42
+tags = ["bar", "panel", "service", "network", "video"]
+dependencies = ["uxplay", "python3", "gst-inspect-1.0"]
