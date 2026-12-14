@@ -4,6 +4,7 @@ Noctalia v5 plugins. Each top-level directory with a `plugin.toml` is one plugin
 
 | Plugin | Description |
 | --- | --- |
+| [AirPlay Receiver](airplay-receiver/README.md) | Receive iPhone and iPad screen mirroring on demand. |
 | [Cardwire Manager](cardwire-manager/README.md) | View and switch Cardwire GPU modes from the bar. |
 | [Herdr Core](herdr-core/README.md) | Watch Herdr Core runs from the bar. Preview, open, and launch runs from the panel. |
 
@@ -29,7 +30,7 @@ The source location is the repo root, not a plugin directory. If a hot reload hi
 ## Development
 
 ```sh
-./scripts/test.sh [plugin]            # Luau tests in tests/<plugin>/
+./scripts/test.sh [plugin]            # Tests in tests/<plugin>/
 noctalia plugins lint <plugin>
 python3 scripts/sync-catalog.py       # regenerate catalog.toml (commit it)
 ```

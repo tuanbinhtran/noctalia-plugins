@@ -1,0 +1,103 @@
+id = "tuanbinhtran/airplay-receiver"
+name = "AirPlay Receiver"
+version = "0.1.0"
+plugin_api = 42
+author = "tuanbinhtran"
+license = "MIT"
+icon = "cast"
+description = "Receive iPhone and iPad screen mirroring on demand with UxPlay."
+tags = ["bar", "panel", "service", "network", "video"]
+dependencies = ["uxplay", "python3", "gst-inspect-1.0"]
+
+[[setting]]
+key = "receiver_name"
+type = "string"
+label_key = "settings.name"
+description_key = "settings.name_hint"
+default = ""
+
+[[setting]]
+key = "pin_auth"
+type = "bool"
+label_key = "settings.pin"
+description_key = "settings.pin_hint"
+default = true
+
+[[setting]]
+key = "password_compatibility"
+type = "bool"
+label_key = "settings.password_compatibility"
+description_key = "settings.password_compatibility_hint"
+default = false
+visible_when = { key = "pin_auth", values = ["true"] }
+
+[[setting]]
+key = "max_fps"
+type = "select"
+label_key = "settings.fps"
+default = "30"
+options = [
+  { value = "30", label_key = "settings.30_fps" },
+  { value = "60", label_key = "settings.60_fps" },
+]
+
+[[setting]]
+key = "resolution"
+type = "select"
+label_key = "settings.resolution"
+description_key = "settings.resolution_hint"
+default = "1920x1080"
+options = [
+  { value = "1280x720", label_key = "settings.720p" },
+  { value = "1920x1080", label_key = "settings.1080p" },
+  { value = "2560x1440", label_key = "settings.1440p" },
+]
+
+[[setting]]
+key = "decoding"
+type = "select"
+label_key = "settings.decoding"
+default = "auto"
+options = [
+  { value = "auto", label_key = "settings.auto" },
+  { value = "hardware", label_key = "settings.hardware" },
+  { value = "software", label_key = "settings.software" },
+]
+
+[[setting]]
+key = "audio"
+type = "bool"
+label_key = "settings.audio"
+default = true
+
+[[setting]]
+key = "low_latency"
+type = "bool"
+label_key = "settings.latency"
+description_key = "settings.latency_hint"
+default = false
+
+[[setting]]
+key = "auto_start"
+type = "bool"
+label_key = "settings.auto_start"
+description_key = "settings.auto_start_hint"
+default = false
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 360
+height = "content"
+max_height = 350
+placement = "attached"
+position = "auto"
+open_near_click = true

@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Runs tests/<plugin>/*.test.luau for every plugin, or only for the plugin
+# Runs tests/<plugin>/*.test.{luau,py} for every plugin, or only for the plugin
 # directories given as arguments (e.g. `./scripts/test.sh cardwire-manager`).
 # Uses $LUAU, else `luau` from PATH, else downloads the pinned luau CLI release
 # (x86_64 glibc) into .tools/ (gitignored).
@@ -7,7 +7,10 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 LUAU_VERSION=0.745
 LUAU="${LUAU:-}"
-if [ -z "$LUAU" ]; then
+prepare_luau() {
+  if [ -n "$LUAU" ]; then
+    return
+  fi
   if command -v luau >/dev/null 2>&1; then
     LUAU=luau
   else
@@ -20,7 +23,7 @@ if [ -z "$LUAU" ]; then
       chmod +x "$LUAU"
     fi
   fi
-fi
+}
 if [ "$#" -eq 0 ]; then
   set -- "$ROOT"/tests/*/
 else
@@ -39,10 +42,13 @@ for dir in "$@"; do
     status=1
     continue
   fi
-  for suite in "$dir"*.test.luau; do
+  for suite in "$dir"*.test.luau "$dir"*.test.py; do
     [ -e "$suite" ] || continue
     found=1
-    "$LUAU" "$suite" || status=1
+    case "$suite" in
+      *.luau) prepare_luau; "$LUAU" "$suite" || status=1 ;;
+      *.py) python3 -B "$suite" || status=1 ;;
+    esac
   done
 done
 if [ "$found" -eq 0 ]; then
